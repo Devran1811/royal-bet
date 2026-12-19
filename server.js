@@ -4,6 +4,10 @@ const path = require("path");
 const crypto = require("crypto");
 const DATA = path.join(__dirname, "data.json");
 const PORT = process.env.PORT || 3000;
+if (!process.env.ADMIN_PASSWORD || process.env.ADMIN_PASSWORD.length < 16) {
+  console.error("Bitte ADMIN_PASSWORD mit mindestens 16 Zeichen als Umgebungsvariable setzen.");
+  process.exit(1);
+}
 const sessions = new Map();
 
 function hash(password, salt = crypto.randomBytes(16).toString("hex")) {
